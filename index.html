@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Mustafa — Video Editor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js");</script>
 <meta name="description" content="Video editor portfolio: brand films, event recaps, ads and short-form content.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,12 +22,12 @@
 
 <style>
   :root {
-    --bg: #dfe6eb;
-    --panel: #f5f8fa;
+    --bg: #e3e9ed;
+    --panel: #f7f9fa;
     --ink: #101820;
     --muted: #55626d;
     --line: #b9c5cd;
-    --rec: #e5322d;
+    --accent: #2f6f8f;
     --display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
     --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   }
@@ -37,10 +38,12 @@
       --ink: #e8eef2;
       --muted: #94a3af;
       --line: #2c3a45;
+      --accent: #7dbad6;
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
     background: var(--bg);
@@ -48,55 +51,141 @@
     font: 400 1.0625rem/1.6 var(--body);
   }
   a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--rec); outline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
 
+  /* ---------- top bar ---------- */
   header.top {
     display: flex; justify-content: space-between; align-items: center;
     padding: 1.25rem 0;
     font-family: var(--display); font-weight: 800; font-size: 1.25rem;
   }
-  header.top a { text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 1rem; }
-  header.top a:hover { text-decoration: underline; }
+  header.top nav a {
+    text-decoration: none; font-family: var(--body); font-weight: 500; font-size: 1rem;
+    margin-left: 1.5rem;
+  }
+  header.top nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-  .hero { padding: clamp(2.5rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 4rem); }
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; gap: 2.5rem; align-items: center;
+    grid-template-columns: 1fr;
+    padding: clamp(1.5rem, 5vw, 4rem) 0 clamp(2.5rem, 6vw, 5rem);
+  }
+  @media (min-width: 820px) {
+    .hero { grid-template-columns: 1.5fr 1fr; gap: 4rem; }
+  }
   .hero h1 {
     font-family: var(--display); font-weight: 800;
-    font-size: clamp(2.75rem, 9vw, 7rem);
-    line-height: .95; letter-spacing: -.03em;
-    margin: 0 0 1.5rem; max-width: 12ch;
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    line-height: .95; letter-spacing: -.035em;
+    margin: 0 0 1.5rem;
   }
-  .hero p { max-width: 52ch; color: var(--muted); margin: 0; font-size: 1.15rem; }
+  .hero p { max-width: 46ch; color: var(--muted); margin: 0 0 2rem; font-size: 1.15rem; }
+  .btn {
+    display: inline-block; background: var(--ink); color: var(--bg);
+    padding: .85rem 1.5rem; border-radius: 4px; text-decoration: none; font-weight: 500;
+  }
+  .btn:hover { background: var(--accent); color: var(--bg); }
 
-  .grid {
-    display: grid; gap: 1.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-    padding-bottom: 4rem;
+  /* profile photo: camera viewfinder frame */
+  .portrait { justify-self: center; width: min(100%, 20rem); }
+  .frame {
+    position: relative; aspect-ratio: 1 / 1; background: var(--panel);
+    display: grid; place-items: center; overflow: hidden;
+    border-radius: 50%; border: 4px solid var(--panel);
+    box-shadow: 0 0 0 2px var(--line);
   }
-  .clip { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .frame .initial {
+    font-family: var(--display); font-weight: 800; font-size: 8rem; color: var(--line); line-height: 1;
+  }
+  .frame img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  /* ---------- work grid ---------- */
+  .section-title {
+    font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.5rem);
+    letter-spacing: -.02em; margin: 0 0 1.5rem; line-height: 1.1;
+  }
+  .grid {
+    display: grid; gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    padding-bottom: 5rem;
+  }
+  .clip {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  }
   .clip video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
-  .clip.vertical video { aspect-ratio: 9 / 16; max-height: 70vh; object-fit: contain; }
-  .meta { display: flex; justify-content: space-between; gap: 1rem; padding: .9rem 1rem 1rem; align-items: baseline; }
-  .meta h2 { font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; margin: 0; }
-  .meta p { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+  .clip.vertical video { aspect-ratio: 9 / 16; object-fit: contain; }
+  .meta {
+    display: flex; justify-content: space-between; gap: 1rem; align-items: center;
+    padding: .75rem 1rem;
+  }
+  .meta h2 { font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.2; margin: 0; }
+  .meta p { margin: .1rem 0 0; color: var(--muted); font-size: .9rem; }
+  .meta h2:empty, .meta p:empty { display: none; }
+  .meta > div:empty { display: none; }
   .dur {
-    font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--muted);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums; font-size: .9rem; color: var(--muted);
     white-space: nowrap; display: flex; align-items: center; gap: .4rem;
   }
-  .clip.playing .dur { color: var(--rec); }
+  .clip.playing { border-color: var(--accent); }
+  .clip.playing .dur { color: var(--accent); }
   .clip.playing .dur::before {
-    content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--rec);
+    content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent);
   }
 
+  /* ---------- contact ---------- */
   .contact { border-top: 1px solid var(--line); padding: 3rem 0 4rem; }
-  .contact h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 5vw, 3rem); letter-spacing: -.02em; margin: 0 0 1rem; line-height: 1.05; }
-  .contact a.btn {
-    display: inline-block; background: var(--ink); color: var(--bg);
-    padding: .85rem 1.4rem; border-radius: 4px; text-decoration: none; font-weight: 500; margin: .25rem .5rem .25rem 0;
+  .contact h2 {
+    font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 5vw, 3rem);
+    letter-spacing: -.02em; margin: 0 0 1.25rem; line-height: 1.05;
   }
-  .contact a.btn:hover { background: var(--rec); color: #fff; }
+  .contact .btn { margin: .25rem .5rem .25rem 0; }
   footer { color: var(--muted); font-size: .9rem; padding-bottom: 2rem; }
+
+  /* ---------- effects & animation ---------- */
+  .btn, .clip, .frame img { transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .frame:hover img { transform: scale(1.06); }
+  .clip:hover { transform: translateY(-6px); box-shadow: 0 14px 30px -12px rgba(16,24,32,.35); }
+
+  .portrait { position: relative; }
+  .portrait::before {
+    content: ""; position: absolute; inset: -10px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), transparent 40%, transparent 60%, var(--accent));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    opacity: .85;
+  }
+  .frame { position: relative; z-index: 1; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero > div:first-child > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .hero > div:first-child > :nth-child(1) { animation-delay: .1s; }
+    .hero > div:first-child > :nth-child(2) { animation-delay: .3s; }
+    .hero > div:first-child > :nth-child(3) { animation-delay: .5s; }
+    .portrait { animation: pop 1s cubic-bezier(.2,.7,.2,1) .3s both; }
+    .portrait::before { animation: spin 12s linear infinite; }
+
+    .js .reveal {
+      opacity: 0; transform: translateY(26px);
+      transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2,.7,.2,1) var(--d, 0ms);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .clip.reveal.in:hover { transform: translateY(-6px); }
+    .js .clip.reveal.in.done { transition: background .25s ease, transform .25s ease, box-shadow .25s ease; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clip:hover, .btn:hover { transform: none; }
+    .frame:hover img { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -104,47 +193,77 @@
 <div class="wrap">
   <header class="top">
     <span>Mustafa</span>
-    <a href="#contact">Hire me</a>
+    
   </header>
 
   <section class="hero">
-    <h1>Videos people watch to the end.</h1>
-    <p>I edit brand films, event recaps, ads and short-form content. Eight recent projects below.</p>
+    <div>
+      <h1>Videos people watch to the end.</h1>
+      <p>I edit brand films, event recaps, ads and short-form content. Eight recent projects below.</p>
+      <a class="btn" href="#work">See the work</a>
+    </div>
+
+    <!-- PROFILE PHOTO: save your photo as "profile.jpg" next to index.html.
+         Best size: square, e.g. 800x800, face in the center. Until then, the first letter shows. -->
+    <div class="portrait">
+      <div class="frame">
+        <span class="initial">M</span>
+        <img src="profile.jpg" alt="Portrait of Mustafa" onerror="this.remove()">
+      </div>
+    </div>
   </section>
 
-  <main>
+  <main id="work">
+    <h2 class="section-title reveal">Selected work</h2>
     <div class="grid" id="grid"></div>
   </main>
 
   <section class="contact" id="contact">
-    <h2>Got footage that needs cutting?</h2>
-    <!-- TODO: put your real links here -->
-    <a class="btn" href="mailto:you@example.com" id="cta-email">Email me</a>
-    <a class="btn" href="https://wa.me/201000000000" id="cta-whatsapp">WhatsApp</a>
+    <h2 class="reveal">Got footage that needs cutting?</h2>
+    <div id="contact-links" class="reveal"></div>
   </section>
 
-  <footer>© <span id="yr"></span> Mo</footer>
+  <footer>© <span id="yr"></span> Mustafa</footer>
 </div>
 
-<!-- ============ 2) THE 8 PROJECTS ============
-     Edit titles/files here. Put files in /videos. Set vertical:true for 9:16 videos.
+<!-- ============ 2) CONTACT LINKS ============
+     Fill what you want. Empty ones are hidden. -->
+<script>
+const CONTACT = [
+  { id: "email",    label: "Email me",  href: "" },   // e.g. "mailto:you@example.com"
+  { id: "whatsapp", label: "WhatsApp",  href: "" },   // e.g. "https://wa.me/201XXXXXXXXX"
+  { id: "instagram",label: "Instagram", href: "" }    // e.g. "https://instagram.com/yourname"
+];
+const cl = document.getElementById("contact-links");
+CONTACT.filter(c => c.href).forEach(c => {
+  const a = document.createElement("a");
+  a.className = "btn"; a.href = c.href; a.textContent = c.label; a.id = "cta-" + c.id;
+  if (c.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  cl.appendChild(a);
+});
+if (!cl.children.length) document.getElementById("contact").style.display = "none";
+</script>
+
+<!-- ============ 3) THE 8 PROJECTS ============
+     Edit titles/files here. Put files in /video. Set vertical:true for 9:16 videos.
      Tip: if the file is mp4 H.264 + AAC it plays everywhere. -->
 <script>
 const PROJECTS = [
-  { id: "nile_coffee_brand_film",   title: "Nile Coffee Roasters",  type: "Brand film",         file: "video/e1.mp4" },
-  { id: "cairo_runners_marathon",   title: "Cairo Runners Club",    type: "Marathon recap",     file: "video/e2.mp4" },
-  { id: "hassan_salma_wedding",     title: "Hassan & Salma",        type: "Wedding highlights", file: "video/e3.mp4" },
-  { id: "delta_fitness_promo",      title: "Delta Fitness",         type: "Gym promo (Reels)",  file: "video/e4.mp4", vertical: true },
-  { id: "zamalek_auto_care_ad",     title: "Zamalek Auto Care",     type: "30s ad spot",        file: "video/a1.mp4" },
-  { id: "baraka_kitchen_recipes",   title: "Baraka Kitchen",        type: "Recipe series",      file: "video/a2.mp4", vertical: true },
-  { id: "siwa_travel_vlog",         title: "Siwa Travel Co.",       type: "Travel vlog",        file: "video/a3.mp4" },
-  { id: "pixel_arena_montage",      title: "Pixel Arena",           type: "Gaming montage",     file: "video/a4.mp4" }
+  { id: "nile_coffee_brand_film",   title: "",  type: "",  file: "video/e1.mp4", vertical: true },
+  { id: "cairo_runners_marathon",   title: "",  type: "",  file: "video/e2.mp4", vertical: true },
+  { id: "hassan_salma_wedding",     title: "",  type: "",  file: "video/e3.mp4", vertical: true },
+  { id: "delta_fitness_promo",      title: "",  type: "",  file: "video/e4.mp4", vertical: true },
+  { id: "zamalek_auto_care_ad",     title: "",  type: "",  file: "video/a1.mp4", vertical: true },
+  { id: "baraka_kitchen_recipes",   title: "",  type: "",  file: "video/a2.mp4", vertical: true },
+  { id: "siwa_travel_vlog",         title: "",  type: "",  file: "video/a3.mp4", vertical: true },
+  { id: "pixel_arena_montage",      title: "",  type: "",  file: "video/a4.mp4", vertical: true }
 ];
 
 const grid = document.getElementById("grid");
-PROJECTS.forEach(p => {
+PROJECTS.forEach((p, i) => {
   const el = document.createElement("article");
-  el.className = "clip" + (p.vertical ? " vertical" : "");
+  el.className = "clip reveal" + (p.vertical ? " vertical" : "");
+  el.style.setProperty("--d", ((i % 4) * 90) + "ms");
   el.innerHTML =
     '<video controls preload="metadata" playsinline data-title="' + p.id + '">' +
       '<source src="' + p.file + '#t=0.5" type="video/mp4">' +
@@ -157,7 +276,7 @@ PROJECTS.forEach(p => {
 document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 
-<!-- ============ 3) VIDEO TRACKING (Clarity custom events) ============ -->
+<!-- ============ 4) VIDEO TRACKING (Clarity custom events) ============ -->
 <script>
 const track = (fn) => { try { if (window.clarity) fn(); } catch (e) {} };
 const fmt = (s) => {
@@ -211,9 +330,27 @@ allVideos.forEach(v => {
 });
 
 // contact clicks
-["cta-email", "cta-whatsapp"].forEach(id => {
-  document.getElementById(id).addEventListener("click", () => track(() => clarity("event", "click_" + id)));
+document.querySelectorAll("#contact-links a").forEach(a => {
+  a.addEventListener("click", () => track(() => clarity("event", "click_" + a.id)));
 });
+</script>
+
+<script>
+// scroll reveal
+(function () {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { items.forEach(e => e.classList.add("in", "done")); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add("in");
+      io.unobserve(el);
+      setTimeout(() => { el.style.removeProperty("--d"); el.classList.add("done"); }, 1300);
+    });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+})();
 </script>
 </body>
 </html>
